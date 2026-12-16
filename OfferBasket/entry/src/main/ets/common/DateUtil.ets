@@ -16,6 +16,15 @@ export function formatDateTime(ts: number): string {
   return `${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
 }
 
+/** 19:00 */
+export function formatTime(ts: number): string {
+  if (ts <= 0) {
+    return '--:--';
+  }
+  const d = new Date(ts);
+  return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+
 /** 12 月 19 日 周五 19:00 */
 export function formatFull(ts: number): string {
   if (ts <= 0) {
