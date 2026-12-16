@@ -1,0 +1,13 @@
+# WorkBuddy 内部工作目录（不提交）
+.workbuddy/
+
+# HarmonyOS 构建产物与缓存
+.hvigor/
+**/.hvigor/
+**/oh_modules/
+**/build/
+**/.cxx/
+**/.preview/
+local.properties
+*.log
+*.hap

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="docx-page-size" content="A4">
+<title>需求文档：Offer 鱼篓 —— 秋招投递进度管家</title>
+<style>
+@page {
+  margin: 1.8cm 2.0cm;
+  @bottom-center { content: "— " counter(page) " —"; font-size: 8pt; color: #8a94a0; }
+}
+</style>
+</head>
+<body>
+
+<h1 style="font-family:'黑体',SimHei,sans-serif; font-size:16pt; font-weight:bold; color:#12314f; text-align:center; margin:0 0 3pt 0; line-height:1.3;">需求文档：Offer 鱼篓 —— 秋招投递进度管家</h1>
+
+<p style="font-family:'宋体',SimSun,serif; font-size:9pt; color:#666666; text-align:center; margin:0 0 7pt 0; line-height:1.4;">版本 v1.0　|　2026-12-16　|　对应交付物 1（需求文档）　|　作者：【待填：姓名 / 学号】</p>
+
+<h2 style="font-family:'黑体',SimHei,sans-serif; font-size:12pt; font-weight:bold; color:#12314f; margin:6pt 0 2pt 0; line-height:1.3;">一、产品定位</h2>
+<p style="font-family:'宋体',SimSun,serif; font-size:10pt; line-height:1.4; margin:0 0 2.5pt 0; text-align:justify;"><strong>一句话：</strong>面向在校求职者的鸿蒙原生投递进度管家——说一句就记下一条投递，系统自动排好提醒，面试前生成准备包，并支持轻量模拟面试。</p>
+<p style="font-family:'宋体',SimSun,serif; font-size:10pt; line-height:1.4; margin:0 0 2.5pt 0; text-align:justify;"><strong>目标平台：</strong>HarmonyOS NEXT（ArkTS + ArkUI 声明式 UI；状态管理统一采用 V2，不与 V1 混用）。数据仅存本机，不设账号体系。</p>
+<p style="font-family:'宋体',SimSun,serif; font-size:10pt; line-height:1.4; margin:0 0 2.5pt 0; text-align:justify;"><strong>页面结构：</strong>首页（本周日程 + 投递列表 / 阶段筛选）→ 投递详情（阶段时间轴 / 准备包 / 模拟面试入口）→ 录入（一句话或手动补全）→ 统计（加分）；桌面卡片与首页同源。</p>
+
+<h2 style="font-family:'黑体',SimHei,sans-serif; font-size:12pt; font-weight:bold; color:#12314f; margin:6pt 0 2pt 0; line-height:1.3;">二、背景与问题</h2>
+<p style="font-family:'宋体',SimSun,serif; font-size:10pt; line-height:1.4; margin:0 0 2.5pt 0; text-align:justify;">实习 / 秋招期投递 30–80 家公司，进度散落在邮箱、短信、招聘官网、招聘 App 和微信群。三个真实损失：<strong>①错过笔试、面试时间；②不知道自己在流程哪一步，漏跟进或重复投递；③面试通知来了才发现没准备。</strong>Excel / 备忘录要手动维护且不会提醒；招聘平台只覆盖自家岗位；通用 AI 聊天能出题但不成体系。</p>
+
+<h2 style="font-family:'黑体',SimHei,sans-serif; font-size:12pt; font-weight:bold; color:#12314f; margin:6pt 0 2pt 0; line-height:1.3;">三、用户画像</h2>
+<table style="width:100%; border-collapse:collapse; margin:2pt 0 4pt 0;">
+<tr>
+<td style="width:18%; font-family:'黑体',SimHei,sans-serif; font-size:9pt; font-weight:bold; color:#12314f; background-color:#dce6f0; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">人物</td>
+<td style="width:82%; font-family:'宋体',SimSun,serif; font-size:9pt; color:#1a1a1a; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">小林，21 岁，大三在校生，正在找暑期实习 / 秋招</td>
+</tr>
+<tr>
+<td style="font-family:'黑体',SimHei,sans-serif; font-size:9pt; font-weight:bold; color:#12314f; background-color:#dce6f0; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">设备与习惯</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; color:#1a1a1a; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">HarmonyOS NEXT 手机；每天在官网、邮箱、招聘 App 间切换，投完随手记一笔，很少整理</td>
+</tr>
+<tr>
+<td style="font-family:'黑体',SimHei,sans-serif; font-size:9pt; font-weight:bold; color:#12314f; background-color:#dce6f0; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">痛点</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; color:#1a1a1a; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">时间记漏、进度混乱、面试没底；不愿为工具注册账号、留下投递记录</td>
+</tr>
+<tr>
+<td style="font-family:'黑体',SimHei,sans-serif; font-size:9pt; font-weight:bold; color:#12314f; background-color:#dce6f0; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">期望</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; color:#1a1a1a; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">一句话记下；到点有系统提醒；不打开 App 也知道今天要做什么；面试前有人帮着准备</td>
+</tr>
+<tr>
+<td style="font-family:'黑体',SimHei,sans-serif; font-size:9pt; font-weight:bold; color:#12314f; background-color:#dce6f0; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">使用频次</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; color:#1a1a1a; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">秋招期每天录入 / 查看 1–3 次；提醒为事件驱动（笔试、面试前）</td>
+</tr>
+</table>
+
+<h2 style="font-family:'黑体',SimHei,sans-serif; font-size:12pt; font-weight:bold; color:#12314f; margin:6pt 0 2pt 0; line-height:1.3;">四、核心场景</h2>
+<table style="width:100%; border-collapse:collapse; margin:2pt 0 4pt 0;">
+<tr>
+<th style="width:16%; font-family:'黑体',SimHei,sans-serif; font-size:9pt; font-weight:bold; color:#12314f; background-color:#dce6f0; border:1px solid #b8c4d0; padding:2pt 4pt; text-align:left;">编号 / 场景</th>
+<th style="width:59%; font-family:'黑体',SimHei,sans-serif; font-size:9pt; font-weight:bold; color:#12314f; background-color:#dce6f0; border:1px solid #b8c4d0; padding:2pt 4pt; text-align:left;">用户流程</th>
+<th style="width:25%; font-family:'黑体',SimHei,sans-serif; font-size:9pt; font-weight:bold; color:#12314f; background-color:#dce6f0; border:1px solid #b8c4d0; padding:2pt 4pt; text-align:left;">依赖能力</th>
+</tr>
+<tr>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;"><strong>S1 一句话记投递</strong></td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">输入“今天投了美团后端，周五 19 点笔试” → Agent 解析公司 / 岗位 / 阶段 / 时间 → 生成档案 → 自动设 3 个提醒 → 卡片确认呈现；可多轮修改，如“笔试改到周六 10 点” → 撤销旧提醒、重排新提醒</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">LLM、本地存储、后台代理提醒</td>
+</tr>
+<tr>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;"><strong>S2 到点与常驻</strong></td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">桌面卡片显示“本周 3 场 · 最近一场 2 天后”；到点触发系统通知，点击通知直达该投递详情</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">服务卡片、通知、系统提醒</td>
+</tr>
+<tr>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;"><strong>S3 面试准备包</strong></td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">打开投递详情 → 生成“5 个高频问题 + 3 个反问 + 自我介绍骨架” → 可刷新、可复制</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">LLM、剪贴板</td>
+</tr>
+<tr>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;"><strong>S4 模拟面试</strong>（加分）</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">选 1 道题 → 文本作答 → 三维度点评（结构 / 内容 / 表达，1–10 分）→ 结尾给结论与建议，记录可回看</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">LLM 多轮、本地存储</td>
+</tr>
+<tr>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;"><strong>S5 异常降级</strong></td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">断网或 LLM 失败：录入、改阶段、改提醒照常可用；AI 功能提示“已切换本地模板”并可重试，绝不清空用户输入</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">本地规则兜底</td>
+</tr>
+</table>
+
+<h2 style="font-family:'黑体',SimHei,sans-serif; font-size:12pt; font-weight:bold; color:#12314f; margin:6pt 0 2pt 0; line-height:1.3; page-break-before:always;">五、功能清单（MVP / 加分项）</h2>
+<table style="width:100%; border-collapse:collapse; margin:2pt 0 4pt 0;">
+<tr>
+<th style="width:9%; font-family:'黑体',SimHei,sans-serif; font-size:9pt; font-weight:bold; color:#12314f; background-color:#dce6f0; border:1px solid #b8c4d0; padding:2pt 4pt; text-align:left;">优先级</th>
+<th style="width:19%; font-family:'黑体',SimHei,sans-serif; font-size:9pt; font-weight:bold; color:#12314f; background-color:#dce6f0; border:1px solid #b8c4d0; padding:2pt 4pt; text-align:left;">模块</th>
+<th style="width:72%; font-family:'黑体',SimHei,sans-serif; font-size:9pt; font-weight:bold; color:#12314f; background-color:#dce6f0; border:1px solid #b8c4d0; padding:2pt 4pt; text-align:left;">功能要点</th>
+</tr>
+<tr>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">MVP</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">投递档案 · 录入</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">一句话输入 → 抽取公司 / 岗位 / 阶段 / 笔试面试时间 / 备注 → 生成档案；支持手动新建与补全</td>
+</tr>
+<tr>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">MVP</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">投递档案 · 列表与详情</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">按阶段筛选、关键词搜索；详情含阶段时间轴（投递 → 测评/笔试 → 一面 → 二面 → HR 面 → Offer / 结束）；可改阶段、编辑、删除</td>
+</tr>
+<tr>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">MVP</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">提醒</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">按笔试 / 面试时间自动建 3 个系统提醒（前一天 20:00、当天 18:00、前 1 小时）；可改可删，点通知进详情</td>
+</tr>
+<tr>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">MVP</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">桌面卡片</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">显示“最近 1 条待办 + 本周日程数”，点击进入对应页面</td>
+</tr>
+<tr>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">MVP</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">面试准备包</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">生成“5 个高频问题 + 3 个反问 + 自我介绍骨架”，支持重新生成与一键复制</td>
+</tr>
+<tr>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">加分</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">轻量模拟面试</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">固定 3 题：提问 → 作答 → 点评状态机，结束给评分卡；历史记录可回看</td>
+</tr>
+<tr>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">加分</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top;">语音录入 / 统计 / 导出</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; line-height:1.4; vertical-align:top;">Media Kit 录音 + 语音识别转文字；投递数、阶段分布、本周安排数；复制文本备份</td>
+</tr>
+</table>
+
+<h2 style="font-family:'黑体',SimHei,sans-serif; font-size:12pt; font-weight:bold; color:#12314f; margin:6pt 0 2pt 0; line-height:1.3;">六、系统能力与权限（对应评分项）</h2>
+<table style="width:100%; border-collapse:collapse; margin:2pt 0 4pt 0;">
+<tr>
+<th style="width:27%; font-family:'黑体',SimHei,sans-serif; font-size:9pt; font-weight:bold; color:#12314f; background-color:#dce6f0; border:1px solid #b8c4d0; padding:2pt 4pt; text-align:left;">能力</th>
+<th style="width:23%; font-family:'黑体',SimHei,sans-serif; font-size:9pt; font-weight:bold; color:#12314f; background-color:#dce6f0; border:1px solid #b8c4d0; padding:2pt 4pt; text-align:left;">用途</th>
+<th style="width:50%; font-family:'黑体',SimHei,sans-serif; font-size:9pt; font-weight:bold; color:#12314f; background-color:#dce6f0; border:1px solid #b8c4d0; padding:2pt 4pt; text-align:left;">申请与释放</th>
+</tr>
+<tr>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top; line-height:1.4;">后台代理提醒（reminderAgentManager）</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top; line-height:1.4;">到点系统提醒，不依赖应用存活</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top; line-height:1.4;">每条档案的提醒成对创建 / 取消；改期先撤旧再建新，删除档案同步取消，避免残留</td>
+</tr>
+<tr>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top; line-height:1.4;">通知（Notification Kit）</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top; line-height:1.4;">提醒呈现、点击进入</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top; line-height:1.4;">首次使用时请求通知授权；拒绝后降级为应用内提示，不阻塞主流程</td>
+</tr>
+<tr>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top; line-height:1.4;">麦克风（Audio Kit）+ 语音识别（Core Speech Kit，加分）</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top; line-height:1.4;">语音录入</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top; line-height:1.4;">使用前说明用途并申请麦克风权限，拒绝则回退文本输入；录完立即 stop 并释放采集器</td>
+</tr>
+<tr>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top; line-height:1.4;">服务卡片（Form Kit）</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top; line-height:1.4;">桌面常驻“本周日程”</td>
+<td style="font-family:'宋体',SimSun,serif; font-size:9pt; border:1px solid #b8c4d0; padding:2pt 4pt; vertical-align:top; line-height:1.4;">只读本地数据；档案变动后刷新卡片</td>
+</tr>
+</table>
+
+<h2 style="font-family:'黑体',SimHei,sans-serif; font-size:12pt; font-weight:bold; color:#12314f; margin:6pt 0 2pt 0; line-height:1.3;">七、非功能需求</h2>
+<p style="font-family:'宋体',SimSun,serif; font-size:10pt; line-height:1.4; margin:0 0 2.5pt 0; text-align:justify;"><strong>离线可用：</strong>无网络时可录入、编辑、看列表、改提醒；AI 功能明确提示降级。<strong>隐私：</strong>数据仅存本机；调用 LLM 只发送必要文本（公司、岗位、时间），不发送姓名、手机号，界面明示。<strong>性能：</strong>冷启动 ≤ 2 s，列表滑动流畅，LLM 请求超时 20 s 并带 loading / 取消 / 重试。<strong>健壮性：</strong>LLM 返回非 JSON → 重试 1 次 → 仍失败用本地默认值（阶段 = 投递，时间留空提示补全）。</p>
+
+<h2 style="font-family:'黑体',SimHei,sans-serif; font-size:12pt; font-weight:bold; color:#12314f; margin:6pt 0 2pt 0; line-height:1.3;">八、范围边界（不做）</h2>
+<p style="font-family:'宋体',SimSun,serif; font-size:10pt; line-height:1.4; margin:0 0 2.5pt 0; text-align:justify;">不做招聘官网爬取与岗位聚合；不做账号体系与云同步；不做简历生成与 PDF 导出；不做语音 / 视频面试与数字人；不做支付。</p>
+
+<h2 style="font-family:'黑体',SimHei,sans-serif; font-size:12pt; font-weight:bold; color:#12314f; margin:6pt 0 2pt 0; line-height:1.3;">九、验收标准</h2>
+<p style="font-family:'宋体',SimSun,serif; font-size:10pt; line-height:1.4; margin:0 0 2pt 0; text-align:justify;">① 一条自然语言输入 → ≤ 10 s 生成规范档案（公司 / 岗位 / 阶段 / 时间齐全）；② 创建“1 分钟后”的提醒 → 到点触发系统通知，点击直达详情；③ 杀进程后卡片仍显示、提醒仍到点触发；④ 断网时录入、改阶段、改提醒可用，AI 功能提示降级且输入不丢；⑤ 模拟面试 3 题内完成并输出三维度评分 + 一句结论；⑥ 可维护性：新增筛选项或列表改瀑布流等改动 ≤ 10 分钟完成。</p>
+
+</body>
+</html>

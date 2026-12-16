@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="docx-page-size" content="A4">
+<title>选题论证：Offer 鱼篓 —— 秋招投递进度管家</title>
+<style>
+@page { margin: 1.9cm 2.1cm; }
+</style>
+</head>
+<body>
+
+<h1 style="font-family:'黑体',SimHei,sans-serif; font-size:16pt; font-weight:bold; color:#12314f; text-align:center; margin:0 0 3pt 0; line-height:1.3;">选题论证：Offer 鱼篓 —— 秋招投递进度管家</h1>
+
+<p style="font-family:'宋体',SimSun,serif; font-size:9pt; color:#666666; text-align:center; margin:0 0 8pt 0; line-height:1.4;">鸿蒙 Agentic 开发课程 · 期末综合大作业　|　作者：【待填：姓名 / 学号】　|　2026-12-16</p>
+
+<p style="font-family:'宋体',SimSun,serif; font-size:10pt; color:#12314f; line-height:1.4; margin:0 0 5pt 0; text-align:justify;"><strong>产品一句话：</strong>说一句“今天投了美团后端，周五 19 点笔试”，它建好档案、排好提醒；面试前给一份准备包，还能陪练两道题。下文回答：为什么这类工具应当做成鸿蒙应用。</p>
+
+<h2 style="font-family:'黑体',SimHei,sans-serif; font-size:12pt; font-weight:bold; color:#12314f; margin:6pt 0 2pt 0; line-height:1.3;">一、核心判断：价值在形态，不在功能</h2>
+<p style="font-family:'宋体',SimSun,serif; font-size:10pt; line-height:1.4; margin:0 0 3pt 0; text-align:justify;">投递管理不依赖重算力，单看功能每个平台都能做。选鸿蒙的理由在于求职工具的四项特征——<strong>私人数据、低频打开、时间点敏感、用完即走</strong>——正好对应鸿蒙的分布式、服务卡片、系统提醒与意图入口。下面分四点论证，并如实交代反面。</p>
+
+<h2 style="font-family:'黑体',SimHei,sans-serif; font-size:12pt; font-weight:bold; color:#12314f; margin:6pt 0 2pt 0; line-height:1.3;">二、分布式价值：私人数据不离设备</h2>
+<p style="font-family:'宋体',SimSun,serif; font-size:10pt; line-height:1.4; margin:0 0 3pt 0; text-align:justify;">投递记录与自我评价属于隐私，很多人不愿再交给一个第三方账号。鸿蒙分布式数据对象支持设备直连同步：手机“记”、平板 / 2in1“练”（准备包、模拟面试），不建应用账号、数据点对点同步、不经云端。同时如实说明：MVP 先做单端闭环（记录 → 提醒 → 准备），<strong>单端是合理的</strong>，跨端接续列 v1.1 加分项，不为用分布式而硬造场景。</p>
+
+<h2 style="font-family:'黑体',SimHei,sans-serif; font-size:12pt; font-weight:bold; color:#12314f; margin:6pt 0 2pt 0; line-height:1.3;">三、Agentic 契合度：入口、触发与推理的系统级加成</h2>
+<p style="font-family:'宋体',SimSun,serif; font-size:10pt; line-height:1.4; margin:0 0 3pt 0; text-align:justify;">① 小艺意图框架（Intents Kit）与系统语音入口让“说一句就记下”不必先打开 App（iOS 快捷指令 / Android 助手也有类似入口，差别在于意图、卡片、提醒能在鸿蒙内串成同一条服务流）；② Agent 规划出的时间点交给后台代理提醒（reminderAgentManager）：应用退到后台甚至被清理，到点仍会提醒——网页、小程序关掉页面即失效，这是最硬的差异；③ 链路按“端侧核心 + 云侧智能 + 降级保底”设计：解析与提醒本地完成，断网可用；准备包与点评走云端 LLM，失败回退本地模板并保留输入。演进上用 MindSpore Lite 端侧推理做意图分类与字段抽取，并对接 HarmonyOS Intelligence API；<strong>MVP 阶段这两项尚未接入，如实标注为下一步，不冒称已实现</strong>。</p>
+
+<h2 style="font-family:'黑体',SimHei,sans-serif; font-size:12pt; font-weight:bold; color:#12314f; margin:6pt 0 2pt 0; line-height:1.3;">四、生态与形态：服务找人，而不是人找服务</h2>
+<p style="font-family:'宋体',SimSun,serif; font-size:10pt; line-height:1.4; margin:0 0 3pt 0; text-align:justify;">秋招只有几个月，专门装一个 App 的动机很弱。因此形态按元服务的轻触达逻辑设计——卡片优先、零账号、用完即走：桌面卡片常驻“本周笔试 / 面试”，不打开也知道今天要做什么；系统提醒负责事件触达，卡片负责结果常驻。碰一碰对本场景没有增益（投递记录是单人数据，无需两台设备互碰），不硬凑。</p>
+
+<h2 style="font-family:'黑体',SimHei,sans-serif; font-size:12pt; font-weight:bold; color:#12314f; margin:6pt 0 2pt 0; line-height:1.3;">五、反方视角：别的平台也能做，取舍是什么</h2>
+<p style="font-family:'宋体',SimSun,serif; font-size:10pt; line-height:1.4; margin:0 0 3pt 0; text-align:justify;">必须承认：Excel / Notion 模板、小程序、iOS 备忘录加提醒、任一 Android App 都能做“记投递 + 提醒”；模拟面试用任意网页聊天加提示词也能完成，<strong>LLM 本身不绑定鸿蒙</strong>；成熟招聘 App 的功能远多于我们。我们的取舍：① 不比功能量，比触达半径（卡片 + 系统提醒 + 语音入口）；② 不建账号、不上云，隐私与零成本是卖点；③ 这是 6 小时课程 MVP，目标是验证 Agent 链路（意图识别 → 规划 → 工具调用 → 结果呈现）在鸿蒙形态上的落点，不宣称“非鸿蒙不可”。</p>
+<p style="font-family:'宋体',SimSun,serif; font-size:10pt; line-height:1.4; margin:0 0 3pt 0; text-align:justify;">收束：若它只是“得主动打开”的记录工具，鸿蒙并非必需；做成“不打开也在、到点自己提醒、说一句就记、手机上记平板上练”，鸿蒙的卡片、系统提醒、分布式与意图入口，就是别处难以同等低成本复现的基础。</p>
+
+</body>
+</html>
