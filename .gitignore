@@ -11,3 +11,11 @@
 local.properties
 *.log
 *.hap
+
+# 签名材料（证书/密钥/Profile 不入库）
+*.p12
+*.cer
+*.p7b
+*.keystore
+*.csr
+signing/
