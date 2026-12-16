@@ -94,8 +94,16 @@ export async function syncReminders(record: ApplicationRecord): Promise<Reminder
       const id = await reminderAgentManager.publishReminder(request);
       result.reminders.push({ id: id, label: item.label, triggerAt: item.triggerAt });
     } catch (err) {
-      result.warnings.push(`提醒「${item.label}」创建失败：${errMessage(err as Object)}`);
-      hilog.error(DOMAIN, TAG, 'publish reminder failed: %{public}s', errMessage(err as Object));
+      const msg = errMessage(err as Object);
+      hilog.error(DOMAIN, TAG, 'publish reminder failed: %{public}s', msg);
+      // 系统拒绝（最常见：未开启通知权限 / 条数上限）：后续条数必然同样失败，合并成一条提示
+      const denied = msg.indexOf('exceeds the limit') >= 0 || msg.indexOf('not allowed') >= 0 ||
+        msg.indexOf('permission') >= 0 || msg.indexOf('Permission') >= 0;
+      if (denied) {
+        result.warnings.push('系统不允许创建提醒：请在「设置」页开启本应用通知权限后重试');
+        break;
+      }
+      result.warnings.push(`提醒「${item.label}」创建失败：${msg}`);
     }
   }
   return result;

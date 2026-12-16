@@ -269,7 +269,7 @@ export function parseLocalInput(text: string, context: ApplicationRecord | null)
 
   const isModify = /(改到|改成|改为|推迟到|推迟|提前到|提前|换到|调整到|调到|改期)/.test(t);
   const isQuery = /(这周|本周|最近|有什么|有哪些|进度|安排吗|多少场|待办|提醒我)/.test(t);
-  const hasRecordWord = /(投了|投递|投的|笔试|测评|面试|offer|Offer|OC|挂了|凉了|感谢信|拿到)/.test(t);
+  const hasRecordWord = /(投了|投递|投的|笔试|测评|面试|offer|Offer|OC|挂了|凉了|感谢信|拿到|一面|二面|三面|HR面|hr面|终面|群面|初面)/.test(t);
 
   if (isModify) {
     parsed.action = 'modify';

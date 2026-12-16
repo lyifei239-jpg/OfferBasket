@@ -396,6 +396,23 @@ async function handleModify(parsed: ParsedInput, contextRecord: ApplicationRecor
 }
 
 /**
+ * 手动表单建档入口（不经 LLM）：与一句话录入共用同一条「写档案 → 排提醒 → 结果卡片」链路。
+ */
+export async function createManual(company: string, role: string, stage: AppStage,
+  eventType: string, eventAt: number, note: string): Promise<AgentOutcome> {
+  const parsed: ParsedInput = {
+    action: 'add',
+    company: company.trim(),
+    role: role.trim(),
+    stage: stage as string,
+    eventType: eventAt > 0 ? eventType : '',
+    eventAt: eventAt > 0 ? eventAt : 0,
+    note: note.trim()
+  };
+  return await handleAdd(parsed, false, []);
+}
+
+/**
  * 主入口：对一句话执行完整的 Agent 链路。
  * @param text 用户输入
  * @param contextRecord 当前打开的投递（详情页内多轮修改时传入；首页录入传 null）

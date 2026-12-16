@@ -234,7 +234,7 @@ export struct HomeView {
         TextInput({ placeholder: '搜索公司 / 岗位 / 备注', text: this.keyword })
           .placeholderColor('#9AA4B2')
           .fontSize(14)
-          .color(COLOR_TEXT)
+          .fontColor(COLOR_TEXT)
           .height(42)
           .width('100%')
           .backgroundColor(COLOR_CARD)
