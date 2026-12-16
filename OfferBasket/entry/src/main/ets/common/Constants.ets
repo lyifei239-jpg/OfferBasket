@@ -6,6 +6,13 @@ export const STORE_NAME: string = 'offer_basket_store';
 export const KEY_APPLICATIONS: string = 'applications';
 export const KEY_SETTINGS: string = 'settings';
 
+/** 服务卡片：记录已添加的卡片 formId（与卡片 FormExtensionAbility 共用） */
+export const FORM_STORE_NAME: string = 'offer_basket_forms';
+export const KEY_FORM_IDS: string = 'form_ids';
+
+/** 通知点击直达：待消费的投递 id（AppStorage 键） */
+export const PENDING_APP_ID_KEY: string = 'pendingApplicationId';
+
 export const APP_NAME: string = 'Offer 鱼篓';
 
 /** LLM 配置默认值（API Key 由用户在「设置」页自行填写，仅存本机） */

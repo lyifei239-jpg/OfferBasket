@@ -11,6 +11,22 @@
     {
       "name": "EntryAbility_label",
       "value": "Offer 鱼篓"
+    },
+    {
+      "name": "EntryFormAbility_label",
+      "value": "Offer 鱼篓 · 本周日程"
+    },
+    {
+      "name": "EntryFormAbility_desc",
+      "value": "桌面查看本周笔试面试安排"
+    },
+    {
+      "name": "form_display_name",
+      "value": "本周日程"
+    },
+    {
+      "name": "form_desc",
+      "value": "桌面卡片显示本周安排场数与最近一场时间"
     }
   ]
 }

@@ -9,12 +9,29 @@ import { MockPage } from './MockPage';
 import { SettingsPage } from './SettingsPage';
 import { StatsPage } from './StatsPage';
 import { RouteParam } from '../model/Route';
-import { COLOR_BG } from '../common/Constants';
+import { COLOR_BG, PENDING_APP_ID_KEY } from '../common/Constants';
 
 @Entry
 @ComponentV2
 struct Index {
   @Local pathStack: NavPathStack = new NavPathStack();
+
+  aboutToAppear(): void {
+    this.consumePending();
+  }
+
+  onPageShow(): void {
+    this.consumePending();
+  }
+
+  /** 从通知/提醒点进来：直达对应投递详情 */
+  private consumePending(): void {
+    const id = AppStorage.get<string>(PENDING_APP_ID_KEY);
+    if (id !== undefined && id.length > 0) {
+      AppStorage.setOrCreate(PENDING_APP_ID_KEY, '');
+      this.pathStack.pushPathByName('detail', new RouteParam(id, ''));
+    }
+  }
 
   @Builder
   pageMap(name: string, param: Object) {

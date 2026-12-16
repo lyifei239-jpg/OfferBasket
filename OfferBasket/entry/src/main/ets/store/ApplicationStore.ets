@@ -8,7 +8,8 @@ import { common } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { ApplicationRecord, AppStage, cloneRecord } from '../model/Application';
 import { KEY_APPLICATIONS, STORE_NAME } from '../common/Constants';
-import { isWithinDays } from '../common/DateUtil';
+import { formatDateTime, isWithinDays } from '../common/DateUtil';
+import { buildCardData, CardSnapshot, pushCardUpdate } from '../service/CardService';
 
 const DOMAIN: number = 0x0000;
 const TAG: string = 'AppStore';
@@ -20,6 +21,7 @@ export class AppStore {
 
   private pref: preferences.Preferences | null = null;
   private initPromise: Promise<void> | null = null;
+  private ctx: common.Context | null = null;
 
   /** 初始化：只执行一次；并发调用共享同一个 Promise */
   init(context: common.Context): Promise<void> {
@@ -31,6 +33,7 @@ export class AppStore {
   }
 
   private async doInit(context: common.Context): Promise<void> {
+    this.ctx = context;
     try {
       this.pref = await preferences.getPreferences(context, STORE_NAME);
       const raw = await this.pref.get(KEY_APPLICATIONS, '[]');
@@ -38,6 +41,7 @@ export class AppStore {
       const parsed = JSON.parse(text) as ApplicationRecord[];
       this.applications = this.normalize(parsed);
       this.sortDefault();
+      this.syncCard();
     } catch (err) {
       hilog.error(DOMAIN, TAG, 'init store failed: %{public}s', JSON.stringify(err));
       this.applications = [];
@@ -88,10 +92,45 @@ export class AppStore {
     try {
       await this.pref.put(KEY_APPLICATIONS, JSON.stringify(this.applications));
       await this.pref.flush();
+      this.syncCard();
     } catch (err) {
       hilog.error(DOMAIN, TAG, 'persist failed: %{public}s', JSON.stringify(err));
       throw new Error('保存失败，请重试');
     }
+  }
+
+  /** 桌面服务卡片快照（本周场数 + 最近一场） */
+  cardSnapshot(): CardSnapshot {
+    const next = this.nextOne();
+    if (next === undefined) {
+      return {
+        weekCount: this.weekCount(),
+        totalCount: this.applications.length,
+        hasNext: false,
+        nextLabel: '暂无待办',
+        nextLine: '说一句就记下一条投递',
+        updatedAt: '桌面卡片'
+      };
+    }
+    return {
+      weekCount: this.weekCount(),
+      totalCount: this.applications.length,
+      hasNext: true,
+      nextLabel: '下一场 · ' + next.nextEventType,
+      nextLine: `${formatDateTime(next.nextEventAt)} · ${next.company}`,
+      updatedAt: '已同步'
+    };
+  }
+
+  /** 数据变化后刷新所有桌面卡片（失败不影响存储） */
+  private syncCard(): void {
+    if (this.ctx === null) {
+      return;
+    }
+    const ctx = this.ctx;
+    pushCardUpdate(ctx, buildCardData(this.cardSnapshot())).catch((err: Object) => {
+      hilog.warn(DOMAIN, TAG, 'push card update failed: %{public}s', JSON.stringify(err));
+    });
   }
 
   getById(id: string): ApplicationRecord | undefined {

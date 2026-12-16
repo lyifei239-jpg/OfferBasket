@@ -11,6 +11,22 @@
     {
       "name": "EntryAbility_label",
       "value": "Offer Basket"
+    },
+    {
+      "name": "EntryFormAbility_label",
+      "value": "Offer Basket · This Week"
+    },
+    {
+      "name": "EntryFormAbility_desc",
+      "value": "View this week's interviews on the home screen"
+    },
+    {
+      "name": "form_display_name",
+      "value": "This Week"
+    },
+    {
+      "name": "form_desc",
+      "value": "Shows this week's schedule count and next event"
     }
   ]
 }
