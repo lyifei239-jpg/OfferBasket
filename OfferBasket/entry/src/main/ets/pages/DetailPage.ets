@@ -641,6 +641,20 @@ export struct DetailPage {
                   .fontColor(COLOR_SUB)
                   .lineHeight(20)
                   .width('100%')
+                Text('也可以先不生成准备包，直接开始模拟面试（题目会用本地模板题）。')
+                  .fontSize(12)
+                  .fontColor(COLOR_SUB)
+                  .width('100%')
+                Button('模拟面试（3 题）')
+                  .fontSize(14)
+                  .fontColor('#FFFFFF')
+                  .backgroundColor(COLOR_PRIMARY)
+                  .height(42)
+                  .width('100%')
+                  .borderRadius(12)
+                  .onClick(() => {
+                    this.goMock();
+                  })
               } else {
                 this.packBlock(this.record.prepPack)
                 Row({ space: 10 }) {
