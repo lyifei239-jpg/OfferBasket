@@ -12,6 +12,8 @@ export const KEY_FORM_IDS: string = 'form_ids';
 
 /** 通知点击直达：待消费的投递 id（AppStorage 键） */
 export const PENDING_APP_ID_KEY: string = 'pendingApplicationId';
+/** eventHub 事件：卡片/通知点击后直达详情的投递 id（应用在前台时由 Index 直接接收） */
+export const EVENT_PENDING_APP: string = 'pendingAppId';
 
 export const APP_NAME: string = 'Offer 鱼篓';
 

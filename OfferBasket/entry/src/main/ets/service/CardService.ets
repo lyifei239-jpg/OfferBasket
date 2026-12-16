@@ -26,6 +26,8 @@ export interface CardSnapshot {
   nextLine: string;
   /** 卡片右下角的更新提示 */
   updatedAt: string;
+  /** 最近一场的投递 id（点击卡片直达详情；无安排时为空串） */
+  nextId: string;
 }
 
 /** 组装卡片绑定数据（对象字段名与卡片 LocalStorageProp 一致） */
@@ -37,6 +39,7 @@ export function buildCardData(s: CardSnapshot): Record<string, Object> {
   data['nextLabel'] = s.nextLabel;
   data['nextLine'] = s.nextLine;
   data['updatedAt'] = s.updatedAt;
+  data['nextId'] = s.nextId;
   return data;
 }
 

@@ -15,6 +15,7 @@ struct OfferCard {
   @LocalStorageProp('nextLabel') nextLabel: string = '暂无待办';
   @LocalStorageProp('nextLine') nextLine: string = '说一句就记下一条投递';
   @LocalStorageProp('updatedAt') updatedAt: string = '桌面卡片';
+  @LocalStorageProp('nextId') nextId: string = '';
 
   build() {
     Column() {
@@ -69,7 +70,7 @@ struct OfferCard {
       postCardAction(this, {
         action: 'router',
         abilityName: 'EntryAbility',
-        params: {}
+        params: { applicationId: this.nextId }
       });
     })
   }

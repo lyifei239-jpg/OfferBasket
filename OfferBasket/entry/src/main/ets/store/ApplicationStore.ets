@@ -109,7 +109,8 @@ export class AppStore {
         hasNext: false,
         nextLabel: '暂无待办',
         nextLine: '说一句就记下一条投递',
-        updatedAt: '桌面卡片'
+        updatedAt: '桌面卡片',
+        nextId: ''
       };
     }
     return {
@@ -118,7 +119,8 @@ export class AppStore {
       hasNext: true,
       nextLabel: '下一场 · ' + next.nextEventType,
       nextLine: `${formatDateTime(next.nextEventAt)} · ${next.company}`,
-      updatedAt: '已同步'
+      updatedAt: '已同步',
+      nextId: next.id
     };
   }
 
