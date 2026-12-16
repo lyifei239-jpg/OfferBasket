@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Offer 鱼篓 主模块"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "秋招投递进度管家"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Offer 鱼篓"
+    }
+  ]
+}

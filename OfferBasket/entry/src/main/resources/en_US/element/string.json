@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Offer Basket entry module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Autumn recruitment application tracker"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Offer Basket"
+    }
+  ]
+}
