@@ -19,3 +19,8 @@ local.properties
 *.keystore
 *.csr
 signing/
+
+# 打包产物（演示包/提交包，另行拷贝，不入库）
+异地演示准备包/
+提交包*/
+*.zip
